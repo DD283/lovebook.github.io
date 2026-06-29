@@ -1,0 +1,370 @@
+/* ===========================
+   Общие настройки
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    overflow:hidden;
+    font-family:Segoe UI,Arial,sans-serif;
+    background:#000;
+}
+
+/* ===========================
+   Размытый фон
+=========================== */
+
+.background{
+    position:fixed;
+    inset:0;
+    background:url("фон.jpg") center center/cover no-repeat;
+    filter:blur(10px);
+    transform:scale(1.1);
+    z-index:-3;
+}
+
+.dark{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.45);
+    z-index:-2;
+}
+
+/* ===========================
+   Книга
+=========================== */
+
+.book{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:700px;
+    height:500px;
+    perspective:2000px;
+}
+
+/* ===========================
+   Страница
+=========================== */
+
+.page{
+
+    position:absolute;
+
+    width:100%;
+    height:100%;
+
+    background:rgba(255,255,255,.95);
+
+    border-radius:20px;
+
+    box-shadow:
+    0 20px 60px rgba(0,0,0,.5);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    flex-direction:column;
+
+    padding:40px;
+
+    transform-origin:left;
+
+    transition:1s;
+
+    backface-visibility:hidden;
+
+    opacity:0;
+
+    pointer-events:none;
+
+}
+
+.page.active{
+
+    opacity:1;
+
+    pointer-events:auto;
+
+}
+
+.page.flip{
+
+    transform:rotateY(-180deg);
+
+}
+
+/* ===========================
+   Текст
+=========================== */
+
+.content{
+
+    text-align:center;
+
+}
+
+h1{
+
+    font-size:58px;
+
+    color:#ff2d75;
+
+    text-shadow:
+    0 0 15px hotpink,
+    0 0 30px crimson;
+
+}
+
+h2{
+
+    font-size:40px;
+    color:#ff2d75;
+
+}
+
+p{
+
+    margin-top:25px;
+
+    font-size:22px;
+
+    line-height:1.7;
+
+    color:#444;
+
+}
+
+/* ===========================
+   Фото
+=========================== */
+
+.photo{
+
+    width:320px;
+
+    border-radius:18px;
+
+    margin-top:25px;
+
+    box-shadow:
+    0 10px 40px rgba(0,0,0,.4);
+
+}
+
+/* ===========================
+   Кнопки
+=========================== */
+
+button{
+
+    position:absolute;
+
+    bottom:20px;
+
+    padding:12px 28px;
+
+    border:none;
+
+    border-radius:40px;
+
+    background:#ff2d75;
+
+    color:white;
+
+    font-size:18px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+button:hover{
+
+    transform:scale(1.08);
+
+    background:#ff0055;
+
+}
+
+.next{
+
+    right:25px;
+
+}
+
+.prev{
+
+    left:25px;
+
+}
+
+/* ===========================
+   Сердечки
+=========================== */
+
+#hearts{
+
+    position:fixed;
+
+    inset:0;
+
+    pointer-events:none;
+
+    overflow:hidden;
+
+}
+
+/* Обычные */
+
+.heart{
+
+    position:absolute;
+
+    color:#ff2d75;
+
+    animation:float linear infinite;
+
+    text-shadow:
+    0 0 15px red,
+    0 0 35px hotpink;
+
+}
+
+/* Горящие */
+
+.fire{
+
+    position:absolute;
+
+    animation:
+    float linear infinite,
+    fire 1.5s infinite alternate;
+
+    filter:
+    drop-shadow(0 0 12px orange)
+    drop-shadow(0 0 25px red);
+
+}
+
+/* Поцелуйчики */
+
+.kiss{
+
+    position:absolute;
+
+    animation:float linear infinite;
+
+    filter:drop-shadow(0 0 15px deeppink);
+
+}
+
+/* Сердце со стрелой */
+
+.arrow{
+
+    position:absolute;
+
+    animation:float linear infinite;
+
+    filter:drop-shadow(0 0 15px crimson);
+
+}
+
+/* Лепестки */
+
+.rose{
+
+    position:absolute;
+
+    animation:float linear infinite;
+
+    color:#ff3366;
+
+}
+
+/* ===========================
+   Анимации
+=========================== */
+
+@keyframes float{
+
+0%{
+
+transform:
+translateY(110vh)
+rotate(0deg);
+
+}
+
+100%{
+
+transform:
+translateY(-120vh)
+rotate(360deg);
+
+}
+
+}
+
+@keyframes fire{
+
+from{
+
+filter:
+drop-shadow(0 0 8px orange)
+drop-shadow(0 0 15px red);
+
+}
+
+to{
+
+filter:
+drop-shadow(0 0 25px yellow)
+drop-shadow(0 0 40px red);
+
+}
+
+}
+
+/* ===========================
+   Телефон
+=========================== */
+
+@media(max-width:768px){
+
+.book{
+
+width:95%;
+height:85%;
+
+}
+
+h1{
+
+font-size:38px;
+
+}
+
+p{
+
+font-size:18px;
+
+}
+
+.photo{
+
+width:220px;
+
+}
+
+}
